@@ -1,10 +1,27 @@
+import { useState } from 'react'
 import './App.css'
 import Country from "./components/Country"
 
 function App() {
+  const [countries, setCountries] = useState([
+    { id: 1, name: 'United States', gold: 2 },
+    { id: 2, name: 'China', gold: 3 },
+    { id: 3, name: 'France', gold: 0 }
+  ]);
+
+  function deleteCountry(countryId) {
+    console.log('Deleting country ' + countryId);
+    setCountries(countries.filter(country => {
+      // Arrow function requires explicit return
+      return country.id !== countryId
+    }))
+  }
+
   return (
     <>
-      <Country className="country"/>
+      {countries.map((country) => (
+        <Country key={country.id} id={country.id} name={country.name} medals={country.gold} onDelete={deleteCountry} />
+      ))}
     </>
   )
 }

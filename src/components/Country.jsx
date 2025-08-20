@@ -1,22 +1,19 @@
 import { useState } from "react";
 
-function Country() {
-  const [countryName, _] = useState("United States");
-  const [medalCount, setMedalCount] = useState(0);
-
+function Country(props) {
   return (
     <>
       <div className="cardHead">
-        <h1>{countryName}</h1>
+        <h1>{props.name}</h1>
       </div>
       <div className="cardBody">
         <p>
-          Gold medals: {medalCount}{" "}
+          Gold medals: {props.medals}{" "}
           <button
             className="addMedalBtn"
-            onClick={() => setMedalCount((medalCount) => medalCount + 1)}
+            onClick={() => props.onDelete(props.id)}
           >
-            +
+            🗑️
           </button>
         </p>
       </div>
