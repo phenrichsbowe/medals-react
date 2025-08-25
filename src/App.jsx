@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import './App.css'
 import Country from "./components/Country"
 
@@ -7,6 +7,11 @@ function App() {
     { id: 1, name: 'United States', gold: 2 },
     { id: 2, name: 'China', gold: 3 },
     { id: 3, name: 'France', gold: 0 }
+  ]);
+  const medals = useRef([
+    { id: 1, name: "gold" },
+    { id: 2, name: "silver" },
+    { id: 3, name: "bronze" },
   ]);
 
   function deleteCountry(countryId) {
@@ -20,7 +25,7 @@ function App() {
   return (
     <>
       {countries.map((country) => (
-        <Country key={country.id} id={country.id} name={country.name} medals={country.gold} onDelete={deleteCountry} />
+        <Country key={country.id} id={country.id} name={country.name} medals={medals.current} onDelete={deleteCountry} />
       ))}
     </>
   )

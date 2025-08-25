@@ -1,23 +1,26 @@
-import { useState } from "react";
+import "./Country.css";
+import Medal from "./Medal";
 
 function Country(props) {
   return (
-    <>
+    <div className="countryCard">
       <div className="cardHead">
         <h1>{props.name}</h1>
       </div>
       <div className="cardBody">
-        <p>
-          Gold medals: {props.medals}{" "}
-          <button
-            className="addMedalBtn"
-            onClick={() => props.onDelete(props.id)}
-          >
-            🗑️
-          </button>
-        </p>
+        <div className="medalsList">
+          {props.medals.map((medal) => (
+            <Medal key={medal.id} medalName={medal.name} />
+          ))}
+        </div>
+        <button
+          className="addMedalBtn"
+          onClick={() => props.onDelete(props.id)}
+        >
+          🗑️
+        </button>
       </div>
-    </>
+    </div>
   );
 }
 
