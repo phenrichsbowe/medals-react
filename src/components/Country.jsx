@@ -5,17 +5,17 @@ function Country(props) {
   return (
     <div className="countryCard">
       <div className="cardHead">
-        <h1>{props.name}</h1>
+        <h1>{props.data.name}: {props.data.gold + props.data.silver + props.data.bronze}</h1>
       </div>
       <div className="cardBody">
         <div className="medalsList">
-          {props.medals.map((medal) => (
-            <Medal key={medal.id} medalName={medal.name} />
-          ))}
+          <Medal countryId={props.data.id} type={'Gold'} count={props.data.gold} onIncrement={props.onIncrement} onDecrement={props.onDecrement}></Medal>
+          <Medal countryId={props.data.id} type={'Silver'} count={props.data.silver} onIncrement={props.onIncrement} onDecrement={props.onDecrement}></Medal>
+          <Medal countryId={props.data.id} type={'Bronze'} count={props.data.bronze} onIncrement={props.onIncrement} onDecrement={props.onDecrement}></Medal>
         </div>
         <button
           className="addMedalBtn"
-          onClick={() => props.onDelete(props.id)}
+          onClick={() => props.onDelete(props.data.id)}
         >
           🗑️
         </button>
