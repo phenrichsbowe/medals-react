@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import Country from "./components/Country"
+import NewCountry from './components/NewCountry';
 
 function App() {
   const [countries, setCountries] = useState([
@@ -35,12 +36,33 @@ function App() {
     return countries.reduce((a, b) => a + b.gold + b.silver + b.bronze, 0);
   }
 
+  function addNewCountry(name, gold, silver, bronze) {
+    const trimmedName = name.trim();
+    if (!trimmedName) return;
+
+    const nextId = countries.length > 0
+      ? Math.max(...countries.map((c) => c.id)) + 1
+      : 1;
+
+    const newCountry = {
+      id: nextId,
+      name: trimmedName,
+      gold: Math.max(0, Number(gold) || 0),
+      silver: Math.max(0, Number(silver) || 0),
+      bronze: Math.max(0, Number(bronze) || 0),
+    };
+
+    setCountries((prev) => [...prev, newCountry]);
+  }
+
+
   return (
     <>
       <h1>Olympic Medals: {getTotalMedalCount()}</h1>
       {countries.map((country) => (
         <Country key={country.id} data={country} onDelete={deleteCountry} onIncrement={incrementMedal} onDecrement={decrementMedal}/>
       ))}
+      <NewCountry onAdd={addNewCountry} />
     </>
   )
 }
